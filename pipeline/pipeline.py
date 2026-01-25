@@ -1,14 +1,28 @@
-import sys 
-import pandas as pd 
+import argparse
+import pandas as pd
 
-print('arguments' , sys.argv)
+parser = argparse.ArgumentParser(description="Pipeline job")
 
-month = int(sys.argv[1])
+parser.add_argument("--month", type=int, required=True)
+parser.add_argument("--year", type=int, required=True)
 
-df = pd.DataFrame({"day": [1, 2], "num_passengers": [3, 4]})
-df['month'] = month
+args = parser.parse_args()
+
+month = args.month
+year = args.year
+
+print("Parsed args:", args)
+
+df = pd.DataFrame({
+    "day": [1, 2],
+    "num_passengers": [3, 4]
+})
+
+df["month"] = month
+df["year"] = year
+
 print(df.head())
 
-df.to_parquet(f"output_{month}.parquet")
+df.to_parquet(f"output_{year}_{month}.parquet")
 
-print (f'hello pipeline, month={month}')
+print(f"hello pipeline, month={month}, year={year}")
